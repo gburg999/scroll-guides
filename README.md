@@ -22,3 +22,7 @@ This project demonstrates how to use the `create2` opcode and tests it across va
 ### [gas-estimation-demo](https://github.com/scroll-tech/scroll-guides/tree/main/gas-estimation-demo)
 
 This project demonstrates how to use estimate gas on Scroll
+
+## Continuous integration
+
+Every push and pull request runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml), which installs, compiles and tests each demo on GitHub Actions. It also runs weekly to catch dependency drift. Steps that need a live network or a funded key (testnet deployments, the create2 integration test, the gas estimation script) are left out.

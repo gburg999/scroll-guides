@@ -14,11 +14,11 @@ const config: HardhatUserConfig = {
   solidity: "0.8.17",
   networks: {
     scroll: {
-      url: RPC_SCROLL,
+      url: RPC_SCROLL || "",
       accounts: [ PRIVATE_KEY || "1".repeat(64) ]
     },
     sepolia: {
-      url: RPC_ETHEREUM_SEPOLIA,
+      url: RPC_ETHEREUM_SEPOLIA || "",
       accounts: [ PRIVATE_KEY || "1".repeat(64) ]
     }
   }
