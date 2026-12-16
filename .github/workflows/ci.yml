@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly run to catch dependency or compiler-download drift.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  demo:
+    name: ${{ matrix.demo }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - demo: contract-deploy-demo
+            package-manager: npm
+            lockfile: package-lock.json
+            install: npm ci
+            check: npx hardhat test
+          - demo: create2-demo
+            package-manager: npm
+            lockfile: package-lock.json
+            install: npm ci
+            # The integration test talks to live testnets; run unit tests only.
+            check: npm run test:unit
+          - demo: gas-estimation-demo
+            package-manager: yarn
+            lockfile: yarn.lock
+            install: yarn install --frozen-lockfile
+            # The script itself sends transactions to Scroll Sepolia; just build and type-check.
+            check: npx hardhat compile --network hardhat && npx tsc --noEmit
+    defaults:
+      run:
+        working-directory: ${{ matrix.demo }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ matrix.package-manager }}
+          cache-dependency-path: ${{ matrix.demo }}/${{ matrix.lockfile }}
+
+      - name: Install dependencies
+        run: ${{ matrix.install }}
+
+      - name: Compile and test
+        run: ${{ matrix.check }}

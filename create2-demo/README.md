@@ -16,7 +16,7 @@ To run the project, you need:
 1. Navigate to the project root
 2. Run `yarn` to install the dependencies
 3. Fill the `.env` values with yours
-4. Run the tests with `yarn test`
+4. Run the tests with `yarn test` (or `yarn test:unit` to run only the local tests, which need no `.env`)
 5. Deploy contracts with `hardhat run ./scripts/deploy.ts --network [NETWORK_ENUM]`
 
 ## Deployments
